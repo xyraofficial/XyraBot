@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>XyraBot Panel</title>
+<style>
+body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+.box { margin-top:70px; background:#222; padding:20px; border-radius:10px; display:inline-block; }
+button{padding:10px 20px;border:none;border-radius:5px;background:#4CAF50;color:#fff;}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>📡 XyraBot Control Panel</h1>
+
+<button onclick="status()">Check Status</button>
+<button onclick="getCode()">Get Pairing Code</button>
+
+<p id="out"></p>
+
+<script>
+function status(){
+ fetch('/status').then(r=>r.json()).then(d=>{
+  document.getElementById('out').innerText = JSON.stringify(d,null,2);
+ });
+}
+function getCode(){
+ fetch('/pairing').then(r=>r.json()).then(d=>{
+  document.getElementById('out').innerText = "Pairing Code: " + d.pairingCode;
+ });
+}
+</script>
+</div>
+</body>
+</html>
